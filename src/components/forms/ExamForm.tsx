@@ -20,6 +20,15 @@ import { Dispatch, SetStateAction, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 
+const toLocalInput = (date?: Date | string) => {
+  if (!date) return undefined;
+  const d = new Date(date);
+  const pad = (n: number) => `${n}`.padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(
+    d.getDate()
+  )}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
 const ExamForm = ({
   type,
   data,
@@ -83,7 +92,7 @@ const ExamForm = ({
         <InputField
           label="Start Date"
           name="startTime"
-          defaultValue={data?.startTime}
+          defaultValue={toLocalInput(data?.startTime)}
           register={register}
           error={errors?.startTime}
           type="datetime-local"
@@ -91,7 +100,7 @@ const ExamForm = ({
         <InputField
           label="End Date"
           name="endTime"
-          defaultValue={data?.endTime}
+          defaultValue={toLocalInput(data?.endTime)}
           register={register}
           error={errors?.endTime}
           type="datetime-local"
@@ -111,7 +120,7 @@ const ExamForm = ({
           <select
             className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
             {...register("lessonId")}
-            defaultValue={data?.teachers}
+            defaultValue={data?.lessonId ?? data?.lesson?.id}
           >
             {lessons.map((lesson: { id: number; name: string }) => (
               <option value={lesson.id} key={lesson.id}>

@@ -7,17 +7,22 @@ const matchers = Object.keys(routeAccessMap).map((route) => ({
   allowedRoles: routeAccessMap[route],
 }));
 
-console.log(matchers);
-
 export default clerkMiddleware(async (auth, req) => {
-  // if (isProtectedRoute(req)) auth().protect()
-
-  const { sessionClaims } = await auth();
+  const { userId, sessionClaims } = await auth();
 
   const role = (sessionClaims?.metadata as { role?: string })?.role;
 
   for (const { matcher, allowedRoles } of matchers) {
-    if (matcher(req) && !allowedRoles.includes(role!)) {
+    if (matcher(req) && (!role || !allowedRoles.includes(role))) {
+      // Not signed in at all, or signed in without a role assigned yet
+      // (e.g. a Clerk user created without publicMetadata.role) -> send
+      // to the sign-in page ("/") rather than building a broken
+      // "/undefined" redirect.
+      if (!userId || !role) {
+        return NextResponse.redirect(new URL("/", req.url));
+      }
+      // Signed in with a role, just not one allowed on this route ->
+      // send them back to their own dashboard.
       return NextResponse.redirect(new URL(`/${role}`, req.url));
     }
   }

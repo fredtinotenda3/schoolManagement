@@ -80,6 +80,9 @@ const FinanceChart = () => {
     <div className="bg-white rounded-xl w-full h-full p-4">
       <div className="flex justify-between items-center">
         <h1 className="text-lg font-semibold">Finance</h1>
+        <span className="text-xs text-gray-400" title="No fee/finance module exists in this build yet - see FINAL_REPORT.md">
+          Sample data
+        </span>
         <Image src="/moreDark.png" alt="" width={20} height={20} />
       </div>
       <ResponsiveContainer width="100%" height="90%">
