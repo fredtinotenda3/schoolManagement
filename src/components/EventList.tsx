@@ -1,4 +1,7 @@
 import prisma from "@/lib/prisma";
+import { CalendarDays } from "lucide-react";
+
+const accentBorder = ["border-t-ink-700", "border-t-brass", "border-t-ledger"];
 
 const EventList = async ({ dateParam }: { dateParam: string | undefined }) => {
   const date = dateParam ? new Date(dateParam) : new Date();
@@ -12,14 +15,27 @@ const EventList = async ({ dateParam }: { dateParam: string | undefined }) => {
     },
   });
 
-  return data.map((event) => (
+  if (data.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center text-center gap-2 py-6">
+        <span className="w-9 h-9 rounded-full bg-ink-50 flex items-center justify-center text-ink-700">
+          <CalendarDays size={16} strokeWidth={1.75} />
+        </span>
+        <p className="text-xs text-ink_text-muted">
+          No events on this day.
+        </p>
+      </div>
+    );
+  }
+
+  return data.map((event, i) => (
     <div
-      className="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-lamaSky even:border-t-lamaPurple"
+      className={`p-3.5 rounded-lg border border-hairline border-t-[3px] ${accentBorder[i % 3]}`}
       key={event.id}
     >
-      <div className="flex items-center justify-between">
-        <h1 className="font-semibold text-gray-600">{event.title}</h1>
-        <span className="text-gray-300 text-xs">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="font-medium text-sm text-ink_text">{event.title}</h1>
+        <span className="text-ink_text-muted text-[11px] shrink-0">
           {event.startTime.toLocaleTimeString("en-UK", {
             hour: "2-digit",
             minute: "2-digit",
@@ -27,7 +43,9 @@ const EventList = async ({ dateParam }: { dateParam: string | undefined }) => {
           })}
         </span>
       </div>
-      <p className="mt-2 text-gray-400 text-sm">{event.description}</p>
+      <p className="mt-1 text-ink_text-soft text-xs line-clamp-2">
+        {event.description}
+      </p>
     </div>
   ));
 };

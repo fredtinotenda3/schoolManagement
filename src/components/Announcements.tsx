@@ -1,5 +1,9 @@
 import prisma from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { Megaphone } from "lucide-react";
+
+const accentBars = ["border-ink-700", "border-brass", "border-ledger"];
+const chipBg = ["bg-ink-50", "bg-brass-50", "bg-ledger-light"];
 
 const Announcements = async () => {
   const { userId, sessionClaims } = await auth();
@@ -25,46 +29,47 @@ const Announcements = async () => {
   });
 
   return (
-    <div className="bg-white p-4 rounded-md">
+    <div className="bg-surface p-4 rounded-xl border border-hairline">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Announcements</h1>
-        <span className="text-xs text-gray-400">View All</span>
+        <h1 className="text-base font-semibold text-ink_text">
+          Announcements
+        </h1>
+        <span className="text-xs font-medium text-ink-700 cursor-pointer hover:underline">
+          View all
+        </span>
       </div>
-      <div className="flex flex-col gap-4 mt-4">
-        {data[0] && (
-          <div className="bg-lamaSkyLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[0].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[0].date)}
-              </span>
+
+      {data.length === 0 ? (
+        <div className="flex flex-col items-center justify-center text-center gap-2 py-8">
+          <span className="w-10 h-10 rounded-full bg-ink-50 flex items-center justify-center text-ink-700">
+            <Megaphone size={18} strokeWidth={1.75} />
+          </span>
+          <p className="text-sm text-ink_text-soft">
+            No announcements right now.
+          </p>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3 mt-4">
+          {data.map((item, i) => (
+            <div
+              key={item.id}
+              className={`rounded-lg border-l-[3px] ${accentBars[i % 3]} ${chipBg[i % 3]} p-3`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-medium text-sm text-ink_text">
+                  {item.title}
+                </h2>
+                <span className="shrink-0 text-[11px] text-ink_text-muted bg-surface rounded-md px-1.5 py-0.5">
+                  {new Intl.DateTimeFormat("en-GB").format(item.date)}
+                </span>
+              </div>
+              <p className="text-xs text-ink_text-soft mt-1 line-clamp-2">
+                {item.description}
+              </p>
             </div>
-            <p className="text-sm text-gray-400 mt-1">{data[0].description}</p>
-          </div>
-        )}
-        {data[1] && (
-          <div className="bg-lamaPurpleLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[1].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[1].date)}
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 mt-1">{data[1].description}</p>
-          </div>
-        )}
-        {data[2] && (
-          <div className="bg-lamaYellowLight rounded-md p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{data[2].title}</h2>
-              <span className="text-xs text-gray-400 bg-white rounded-md px-1 py-1">
-                {new Intl.DateTimeFormat("en-GB").format(data[2].date)}
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 mt-1">{data[2].description}</p>
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

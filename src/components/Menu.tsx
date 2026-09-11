@@ -1,91 +1,137 @@
 import { currentUser } from "@clerk/nextjs/server";
-import Image from "next/image";
 import Link from "next/link";
+import {
+  LayoutDashboard,
+  Presentation,
+  GraduationCap,
+  Users,
+  BookOpen,
+  School,
+  NotebookPen,
+  FileCheck2,
+  ClipboardList,
+  Award,
+  CalendarCheck2,
+  CalendarDays,
+  MessageSquare,
+  Megaphone,
+  CircleUserRound,
+  Settings,
+  LogOut,
+  type LucideIcon,
+} from "lucide-react";
 
-const menuItems = [
+// Grouping the same routes/permissions into named sections turns a
+// single long list into a legible map of the platform. Routes,
+// hrefs, and the `visible` RBAC arrays are unchanged from the
+// original build -- this only changes presentation and grouping.
+const menuGroups: {
+  title: string;
+  items: {
+    icon: LucideIcon;
+    label: string;
+    href: string;
+    visible: string[];
+  }[];
+}[] = [
   {
-    title: "MENU",
+    title: "Overview",
     items: [
       {
-        icon: "/home.png",
+        icon: LayoutDashboard,
         label: "Home",
         href: "/",
         visible: ["admin", "teacher", "student", "parent"],
       },
+    ],
+  },
+  {
+    title: "People",
+    items: [
       {
-        icon: "/teacher.png",
+        icon: Presentation,
         label: "Teachers",
         href: "/list/teachers",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/student.png",
+        icon: GraduationCap,
         label: "Students",
         href: "/list/students",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/parent.png",
+        icon: Users,
         label: "Parents",
         href: "/list/parents",
         visible: ["admin", "teacher"],
       },
+    ],
+  },
+  {
+    title: "Academics",
+    items: [
       {
-        icon: "/subject.png",
+        icon: BookOpen,
         label: "Subjects",
         href: "/list/subjects",
         visible: ["admin"],
       },
       {
-        icon: "/class.png",
+        icon: School,
         label: "Classes",
         href: "/list/classes",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/lesson.png",
+        icon: NotebookPen,
         label: "Lessons",
         href: "/list/lessons",
         visible: ["admin", "teacher"],
       },
       {
-        icon: "/exam.png",
+        icon: FileCheck2,
         label: "Exams",
         href: "/list/exams",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/assignment.png",
+        icon: ClipboardList,
         label: "Assignments",
         href: "/list/assignments",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/result.png",
+        icon: Award,
         label: "Results",
         href: "/list/results",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/attendance.png",
+        icon: CalendarCheck2,
         label: "Attendance",
         href: "/list/attendance",
         visible: ["admin", "teacher", "student", "parent"],
       },
+    ],
+  },
+  {
+    title: "Communication",
+    items: [
       {
-        icon: "/calendar.png",
+        icon: CalendarDays,
         label: "Events",
         href: "/list/events",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/message.png",
+        icon: MessageSquare,
         label: "Messages",
         href: "/list/messages",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/announcement.png",
+        icon: Megaphone,
         label: "Announcements",
         href: "/list/announcements",
         visible: ["admin", "teacher", "student", "parent"],
@@ -93,22 +139,22 @@ const menuItems = [
     ],
   },
   {
-    title: "OTHER",
+    title: "Account",
     items: [
       {
-        icon: "/profile.png",
+        icon: CircleUserRound,
         label: "Profile",
         href: "/profile",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/setting.png",
+        icon: Settings,
         label: "Settings",
         href: "/settings",
         visible: ["admin", "teacher", "student", "parent"],
       },
       {
-        icon: "/logout.png",
+        icon: LogOut,
         label: "Logout",
         href: "/logout",
         visible: ["admin", "teacher", "student", "parent"],
@@ -120,30 +166,37 @@ const menuItems = [
 const Menu = async () => {
   const user = await currentUser();
   const role = user?.publicMetadata.role as string;
+
   return (
-    <div className="mt-4 text-sm">
-      {menuItems.map((i) => (
-        <div className="flex flex-col gap-2" key={i.title}>
-          <span className="hidden lg:block text-gray-400 font-light my-4">
-            {i.title}
-          </span>
-          {i.items.map((item) => {
-            if (item.visible.includes(role)) {
+    <nav className="mt-2 flex flex-col gap-6 text-sm">
+      {menuGroups.map((group) => {
+        const visibleItems = group.items.filter((item) =>
+          item.visible.includes(role)
+        );
+        if (visibleItems.length === 0) return null;
+
+        return (
+          <div className="flex flex-col gap-1" key={group.title}>
+            <span className="hidden lg:block px-3 text-[11px] font-medium text-white/40 mb-1">
+              {group.title}
+            </span>
+            {visibleItems.map((item) => {
+              const Icon = item.icon;
               return (
                 <Link
                   href={item.href}
                   key={item.label}
-                  className="flex items-center justify-center lg:justify-start gap-4 text-gray-500 py-2 md:px-2 rounded-md hover:bg-lamaSkyLight"
+                  className="group flex items-center justify-center lg:justify-start gap-3 rounded-lg px-3 py-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
                 >
-                  <Image src={item.icon} alt="" width={20} height={20} />
+                  <Icon size={18} strokeWidth={1.75} className="shrink-0" />
                   <span className="hidden lg:block">{item.label}</span>
                 </Link>
               );
-            }
-          })}
-        </div>
-      ))}
-    </div>
+            })}
+          </div>
+        );
+      })}
+    </nav>
   );
 };
 

@@ -8,6 +8,7 @@ import { ITEM_PER_PAGE } from "@/lib/settings";
 import { Class, Prisma, Student } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
+import { Eye } from "lucide-react";
 
 import { auth } from "@clerk/nextjs/server";
 
@@ -59,36 +60,40 @@ const StudentListPage = async ({
   const renderRow = (item: StudentList) => (
     <tr
       key={item.id}
-      className="border-b border-gray-200 even:bg-slate-50 text-sm hover:bg-lamaPurpleLight"
+      className="border-b border-hairline text-sm hover:bg-canvas transition-colors"
     >
-      <td className="flex items-center gap-4 p-4">
+      <td className="flex items-center gap-3 py-3 px-4 md:px-2">
         <Image
           src={item.img || "/noAvatar.png"}
           alt=""
-          width={40}
-          height={40}
-          className="md:hidden xl:block w-10 h-10 rounded-full object-cover"
+          width={36}
+          height={36}
+          className="md:hidden xl:block w-9 h-9 rounded-full object-cover border border-hairline"
         />
         <div className="flex flex-col">
-          <h3 className="font-semibold">{item.name}</h3>
-          <p className="text-xs text-gray-500">{item.class.name}</p>
+          <h3 className="font-medium text-ink_text">{item.name} {item.surname}</h3>
+          <p className="text-xs text-ink_text-muted">{item.class.name}</p>
         </div>
       </td>
-      <td className="hidden md:table-cell">{item.username}</td>
-      <td className="hidden md:table-cell">{item.class.name[0]}</td>
-      <td className="hidden md:table-cell">{item.phone}</td>
-      <td className="hidden md:table-cell">{item.address}</td>
-      <td>
+      <td className="hidden md:table-cell px-2 text-ink_text-soft">{item.username}</td>
+      <td className="hidden md:table-cell px-2">
+        <span className="inline-flex items-center text-xs font-medium bg-ink-50 text-ink-700 rounded-full px-2 py-1">
+          Grade {item.class.name[0]}
+        </span>
+      </td>
+      <td className="hidden lg:table-cell px-2 text-ink_text-soft">{item.phone || "—"}</td>
+      <td className="hidden lg:table-cell px-2 text-ink_text-soft">{item.address}</td>
+      <td className="px-2">
         <div className="flex items-center gap-2">
           <Link href={`/list/students/${item.id}`}>
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
-              <Image src="/view.png" alt="" width={16} height={16} />
+            <button
+              aria-label="View student"
+              className="w-7 h-7 flex items-center justify-center rounded-full bg-ink-50 text-ink-700 hover:bg-ink-100 transition-colors"
+            >
+              <Eye size={14} />
             </button>
           </Link>
           {role === "admin" && (
-            // <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
-            //   <Image src="/delete.png" alt="" width={16} height={16} />
-            // </button>
             <FormContainer table="student" type="delete" id={item.id} />
           )}
         </div>
@@ -140,26 +145,20 @@ const StudentListPage = async ({
   ]);
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
+    <div className="bg-surface border border-hairline rounded-xl flex-1 m-4 mt-0 p-4">
       {/* TOP */}
-      <div className="flex items-center justify-between">
-        <h1 className="hidden md:block text-lg font-semibold">All Students</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 className="text-lg font-semibold text-ink_text">All Students</h1>
+          <p className="text-xs text-ink_text-muted">{count} total</p>
+        </div>
+        <div className="flex flex-col md:flex-row items-center gap-3 w-full md:w-auto">
           <TableSearch />
-          <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
-            {role === "admin" && (
-              // <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              //   <Image src="/plus.png" alt="" width={14} height={14} />
-              // </button>
+          {role === "admin" && (
+            <div className="self-end md:self-auto">
               <FormContainer table="student" type="create" />
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
       {/* LIST */}

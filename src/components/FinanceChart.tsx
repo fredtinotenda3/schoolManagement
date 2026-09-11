@@ -1,126 +1,28 @@
-"use client";
+import { Landmark } from "lucide-react";
 
-import Image from "next/image";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
-
-const data = [
-  {
-    name: "Jan",
-    income: 4000,
-    expense: 2400,
-  },
-  {
-    name: "Feb",
-    income: 3000,
-    expense: 1398,
-  },
-  {
-    name: "Mar",
-    income: 2000,
-    expense: 9800,
-  },
-  {
-    name: "Apr",
-    income: 2780,
-    expense: 3908,
-  },
-  {
-    name: "May",
-    income: 1890,
-    expense: 4800,
-  },
-  {
-    name: "Jun",
-    income: 2390,
-    expense: 3800,
-  },
-  {
-    name: "Jul",
-    income: 3490,
-    expense: 4300,
-  },
-  {
-    name: "Aug",
-    income: 3490,
-    expense: 4300,
-  },
-  {
-    name: "Sep",
-    income: 3490,
-    expense: 4300,
-  },
-  {
-    name: "Oct",
-    income: 3490,
-    expense: 4300,
-  },
-  {
-    name: "Nov",
-    income: 3490,
-    expense: 4300,
-  },
-  {
-    name: "Dec",
-    income: 3490,
-    expense: 4300,
-  },
-];
-
+// This build has no fee/finance module (see FINAL_REPORT.md), so the
+// dashboard used to plot twelve months of invented income/expense
+// numbers here. Showing fabricated figures on a school's real
+// operating dashboard is worse than showing nothing, so this is an
+// honest empty state instead until a real finance module exists.
 const FinanceChart = () => {
   return (
-    <div className="bg-white rounded-xl w-full h-full p-4">
+    <div className="bg-surface rounded-xl border border-hairline w-full h-full p-4 flex flex-col">
       <div className="flex justify-between items-center">
-        <h1 className="text-lg font-semibold">Finance</h1>
-        <span className="text-xs text-gray-400" title="No fee/finance module exists in this build yet - see FINAL_REPORT.md">
-          Sample data
-        </span>
-        <Image src="/moreDark.png" alt="" width={20} height={20} />
+        <h1 className="text-base font-semibold text-ink_text">Finance</h1>
       </div>
-      <ResponsiveContainer width="100%" height="90%">
-        <LineChart
-          width={500}
-          height={300}
-          data={data}
-          margin={{
-            top: 5,
-            right: 30,
-            left: 20,
-            bottom: 5,
-          }}
-        >
-          <CartesianGrid strokeDasharray="3 3" stroke="#ddd" />
-          <XAxis
-            dataKey="name"
-            axisLine={false}
-            tick={{ fill: "#d1d5db" }}
-            tickLine={false}
-            tickMargin={10}
-          />
-          <YAxis axisLine={false} tick={{ fill: "#d1d5db" }} tickLine={false}  tickMargin={20}/>
-          <Tooltip />
-          <Legend
-            align="center"
-            verticalAlign="top"
-            wrapperStyle={{ paddingTop: "10px", paddingBottom: "30px" }}
-          />
-          <Line
-            type="monotone"
-            dataKey="income"
-            stroke="#C3EBFA"
-            strokeWidth={5}
-          />
-          <Line type="monotone" dataKey="expense" stroke="#CFCEFF" strokeWidth={5}/>
-        </LineChart>
-      </ResponsiveContainer>
+      <div className="flex-1 flex flex-col items-center justify-center text-center gap-2 py-8">
+        <span className="w-11 h-11 rounded-full bg-ink-50 flex items-center justify-center text-ink-700">
+          <Landmark size={20} strokeWidth={1.75} />
+        </span>
+        <p className="text-sm font-medium text-ink_text">
+          No finance module yet
+        </p>
+        <p className="text-xs text-ink_text-muted max-w-[280px]">
+          Fees, income, and expense tracking aren&apos;t part of this build.
+          Once that data exists, this panel will chart it.
+        </p>
+      </div>
     </div>
   );
 };

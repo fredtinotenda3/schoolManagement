@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const TableSearch = () => {
@@ -19,13 +19,13 @@ const TableSearch = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full md:w-auto flex items-center gap-2 text-xs rounded-full ring-[1.5px] ring-gray-300 px-2"
+      className="w-full md:w-auto flex items-center gap-2 text-sm rounded-lg border border-hairline bg-canvas px-3 py-2 focus-within:border-ink-500 transition-colors"
     >
-      <Image src="/search.png" alt="" width={14} height={14} />
+      <Search size={15} className="text-ink_text-muted shrink-0" />
       <input
         type="text"
-        placeholder="Search..."
-        className="w-[200px] p-2 bg-transparent outline-none"
+        placeholder="Search…"
+        className="w-full md:w-[200px] bg-transparent outline-none placeholder:text-ink_text-muted"
       />
     </form>
   );

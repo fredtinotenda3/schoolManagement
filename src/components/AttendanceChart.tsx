@@ -1,9 +1,7 @@
 "use client";
-import Image from "next/image";
 import {
   BarChart,
   Bar,
-  Rectangle,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -19,34 +17,44 @@ const AttendanceChart = ({
 }) => {
   return (
     <ResponsiveContainer width="100%" height="90%">
-      <BarChart width={500} height={300} data={data} barSize={20}>
-        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ddd" />
+      <BarChart data={data} barSize={18}>
+        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E7EE" />
         <XAxis
           dataKey="name"
           axisLine={false}
-          tick={{ fill: "#d1d5db" }}
+          tick={{ fill: "#8890A0", fontSize: 12 }}
           tickLine={false}
         />
-        <YAxis axisLine={false} tick={{ fill: "#d1d5db" }} tickLine={false} />
+        <YAxis
+          axisLine={false}
+          tick={{ fill: "#8890A0", fontSize: 12 }}
+          tickLine={false}
+        />
         <Tooltip
-          contentStyle={{ borderRadius: "10px", borderColor: "lightgray" }}
+          cursor={{ fill: "#F4F5F8" }}
+          contentStyle={{
+            borderRadius: "10px",
+            borderColor: "#E4E7EE",
+            fontSize: "13px",
+          }}
         />
         <Legend
           align="left"
           verticalAlign="top"
-          wrapperStyle={{ paddingTop: "20px", paddingBottom: "40px" }}
+          iconType="circle"
+          wrapperStyle={{ paddingBottom: "24px", fontSize: "12px" }}
         />
         <Bar
           dataKey="present"
-          fill="#FAE27C"
+          fill="#1B2A4E"
           legendType="circle"
-          radius={[10, 10, 0, 0]}
+          radius={[6, 6, 0, 0]}
         />
         <Bar
           dataKey="absent"
-          fill="#C3EBFA"
+          fill="#B4893C"
           legendType="circle"
-          radius={[10, 10, 0, 0]}
+          radius={[6, 6, 0, 0]}
         />
       </BarChart>
     </ResponsiveContainer>

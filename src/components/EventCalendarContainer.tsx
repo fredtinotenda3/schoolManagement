@@ -1,4 +1,3 @@
-import Image from "next/image";
 import EventCalendar from "./EventCalendar";
 import EventList from "./EventList";
 
@@ -9,13 +8,12 @@ const EventCalendarContainer = async ({
 }) => {
   const { date } = searchParams;
   return (
-    <div className="bg-white p-4 rounded-md">
+    <div className="bg-surface p-4 rounded-xl border border-hairline">
       <EventCalendar />
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold my-4">Events</h1>
-        <Image src="/moreDark.png" alt="" width={20} height={20} />
+      <div className="flex items-center justify-between mt-4 mb-3">
+        <h1 className="text-base font-semibold text-ink_text">Events</h1>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <EventList dateParam={date} />
       </div>
     </div>

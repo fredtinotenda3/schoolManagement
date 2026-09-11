@@ -14,10 +14,10 @@ import {
   deleteTeacher,
 } from "@/lib/actions";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useFormState } from "react-dom";
+import { Plus, Pencil, Trash2, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { FormContainerProps } from "./FormContainer";
 
@@ -187,10 +187,12 @@ const FormModal = ({
   const size = type === "create" ? "w-8 h-8" : "w-7 h-7";
   const bgColor =
     type === "create"
-      ? "bg-lamaYellow"
+      ? "bg-brass-100 text-brass-700 hover:bg-brass-100/70"
       : type === "update"
-      ? "bg-lamaSky"
-      : "bg-lamaPurple";
+      ? "bg-ink-50 text-ink-700 hover:bg-ink-100"
+      : "bg-seal-light text-seal hover:bg-seal-light/70";
+  const Icon =
+    type === "create" ? Plus : type === "update" ? Pencil : Trash2;
 
   const [open, setOpen] = useState(false);
 
@@ -217,18 +219,21 @@ const FormModal = ({
     }, [state, router]);
 
     return type === "delete" && id ? (
-      <form action={formAction} className="p-4 flex flex-col gap-4">
+      <form action={formAction} className="p-6 flex flex-col gap-4 items-center">
+        <span className="w-11 h-11 rounded-full bg-seal-light flex items-center justify-center text-seal">
+          <Trash2 size={20} strokeWidth={1.75} />
+        </span>
         <input type="text | number" name="id" value={id} hidden readOnly />
-        <span className="text-center font-medium">
+        <span className="text-center font-medium text-ink_text">
           All data will be lost. Are you sure you want to delete this {table}?
         </span>
         {state.error && (
-          <span className="text-red-500 text-center text-sm">
+          <span className="text-seal text-center text-sm">
             Could not delete this {table}. It may still be referenced by
             other records, or you may not have permission.
           </span>
         )}
-        <button className="bg-red-700 text-white py-2 px-4 rounded-md border-none w-max self-center">
+        <button className="bg-seal text-white py-2 px-5 rounded-lg border-none w-max font-medium text-sm hover:bg-seal/90 transition-colors">
           Delete
         </button>
       </form>
@@ -236,7 +241,7 @@ const FormModal = ({
       forms[table] ? (
         forms[table](setOpen, type, data, relatedData)
       ) : (
-        <span className="p-4 block">
+        <span className="p-4 block text-sm text-ink_text-soft">
           Managing {table} records isn&apos;t available yet.
         </span>
       )
@@ -248,21 +253,24 @@ const FormModal = ({
   return (
     <>
       <button
-        className={`${size} flex items-center justify-center rounded-full ${bgColor}`}
+        aria-label={`${type} ${table}`}
+        className={`${size} flex items-center justify-center rounded-full transition-colors ${bgColor}`}
         onClick={() => setOpen(true)}
       >
-        <Image src={`/${type}.png`} alt="" width={16} height={16} />
+        <Icon size={type === "create" ? 16 : 14} strokeWidth={2} />
       </button>
       {open && (
-        <div className="w-screen h-screen absolute left-0 top-0 bg-black bg-opacity-60 z-50 flex items-center justify-center">
-          <div className="bg-white p-4 rounded-md relative w-[90%] md:w-[70%] lg:w-[60%] xl:w-[50%] 2xl:w-[40%]">
+        <div className="w-screen h-screen fixed left-0 top-0 bg-ink-900/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-surface p-5 rounded-xl shadow-pop relative w-full max-w-lg max-h-[85vh] overflow-y-auto scrollbar-thin">
             <Form />
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
+            <button
+              type="button"
+              aria-label="Close"
+              className="absolute top-4 right-4 text-ink_text-muted hover:text-ink_text"
               onClick={() => setOpen(false)}
             >
-              <Image src="/close.png" alt="" width={14} height={14} />
-            </div>
+              <X size={18} />
+            </button>
           </div>
         </div>
       )}

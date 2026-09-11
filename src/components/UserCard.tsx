@@ -1,5 +1,21 @@
 import prisma from "@/lib/prisma";
-import Image from "next/image";
+import {
+  ShieldCheck,
+  Presentation,
+  GraduationCap,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+const typeMeta: Record<
+  "admin" | "teacher" | "student" | "parent",
+  { label: string; icon: LucideIcon }
+> = {
+  admin: { label: "Admins", icon: ShieldCheck },
+  teacher: { label: "Teachers", icon: Presentation },
+  student: { label: "Students", icon: GraduationCap },
+  parent: { label: "Parents", icon: Users },
+};
 
 const UserCard = async ({
   type,
@@ -14,17 +30,22 @@ const UserCard = async ({
   };
 
   const data = await modelMap[type].count();
+  const { label, icon: Icon } = typeMeta[type];
 
   return (
-    <div className="rounded-2xl odd:bg-lamaPurple even:bg-lamaYellow p-4 flex-1 min-w-[130px]">
-      <div className="flex justify-between items-center">
-        <span className="text-[10px] bg-white px-2 py-1 rounded-full text-green-600">
+    <div className="flex-1 min-w-[150px] rounded-xl border border-hairline bg-surface p-4">
+      <div className="flex items-center justify-between">
+        <span className="w-9 h-9 rounded-lg bg-ink-50 flex items-center justify-center text-ink-700">
+          <Icon size={18} strokeWidth={1.75} />
+        </span>
+        <span className="text-[11px] font-medium text-ink_text-muted">
           2024/25
         </span>
-        <Image src="/more.png" alt="" width={20} height={20} />
       </div>
-      <h1 className="text-2xl font-semibold my-4">{data}</h1>
-      <h2 className="capitalize text-sm font-medium text-gray-500">{type}s</h2>
+      <h1 className="mt-4 text-2xl font-semibold text-ink_text tabular-nums">
+        {data}
+      </h1>
+      <h2 className="text-sm text-ink_text-soft">{label}</h2>
     </div>
   );
 };

@@ -8,16 +8,20 @@ const Table = ({
   data: any[];
 }) => {
   return (
-    <table className="w-full mt-4">
-      <thead>
-        <tr className="text-left text-gray-500 text-sm">
-          {columns.map((col) => (
-            <th key={col.accessor} className={col.className}>{col.header}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>{data.map((item) => renderRow(item))}</tbody>
-    </table>
+    <div className="mt-4 overflow-x-auto -mx-4 md:mx-0">
+      <table className="w-full border-collapse">
+        <thead>
+          <tr className="text-left text-xs font-medium uppercase tracking-wide text-ink_text-muted border-b border-hairline">
+            {columns.map((col) => (
+              <th key={col.accessor} className={`py-2.5 px-4 md:px-2 ${col.className ?? ""}`}>
+                {col.header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>{data.map((item) => renderRow(item))}</tbody>
+      </table>
+    </div>
   );
 };
 
